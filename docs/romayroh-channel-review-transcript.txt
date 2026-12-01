@@ -1,0 +1,175 @@
+Source: https://youtu.be/Ao_wI27-U6s
+Romayroh, "I Reverse Engineered YouTube's Channel Review Process (Here's What Reviewers See)", published 2026-11-28, 13:59.
+YouTube auto-generated captions, unedited.
+
+In the last 48 hours, over 200 people posted on X saying that YouTube demonetized their channels.
+And every single one of these channels was demonetized for repetitive or inauthentic content. But
+that's not the only thing they had in common. The majority of the people were asking YouTube, "What
+video was it? How are you going to demonetize me but not tell me what video is the one that got me
+hit?" Now, the problem is that these people don't know how this works. Because when you get
+demonetized for inauthentic or repetitive content, it's not because of a video. it's because of your
+channel as a whole. Now, YouTube has never publicly shared how they review YouTube channels. So, I
+said, "Cool." And then I reverse engineered it. So, what you're looking at right now is a mockup of
+what YouTube human reviewers see. Now, the layout of this, the whole design [music] came from one of
+Google's patents. I didn't just make this up. The patent is number 12432420. And the whole point of
+this patent is to help human reviewers go through channels faster. My name is Romero. I've been
+running Faceless YouTube channels for over eight years. In this time, I've gotten hundreds of
+millions of views, and I've made over $2 million in just YouTube ad revenue. This year so far, I
+have correctly predicted the direction that YouTube was going with features or the algorithm or AI.
+For example, I predicted that AI companies were going to adopt Synth ID, which is Google's AI
+watermark. And I predicted that 10 days before Google announced it. I also predicted that Gemini was
+behind the YouTube recommendation 7 weeks before YouTube announced it. So, just like those videos, I
+again have to say that this is all a theory. But anyways, let's go ahead and get started. Starting
+with number one. A machine is what flags your channel first, not a human. When your channel first
+gets hit, it's easy to blame a random employee at YouTube. You assume that they found your channel
+and just decided to 360 nocope it. But that's not how this works. Now, in a recent interview, Matt
+Halpern, who's YouTube's head of trust and safety, he was asked, "Oh, what if a bunch of people mass
+report a YouTube channel, and he said, quote, >> "And it doesn't matter if one person has flagged it
+or a thousand people have flagged it or our scale detection uh flagged it." >> That's very
+interesting, Maddie. You just gave us a pretty good breadcrumb of something called scale detection.
+That sounds like a machine to me. Sounds like software. [music] I'm joking. I mean, this is very
+common for companies as big as YouTube to have these types of softwares. It'd be weird if they
+didn't have one. And the way that these softwares work, and how I think it works at YouTube, is that
+this machine looks at your channel as a whole. It tries to see how much of your videos look like
+other videos on your channel, or how much your videos look like other YouTube channels. And if
+something looks off, it flags it and it sends it to a human reviewer. And this person is either
+going to agree with the machine or it's going to disagree with it. So now, if you've ever seen
+someone get demonetized, they always ask, "Oh, What video was it?" It wasn't a video, right? it was
+your whole channel. For example, if you write all of your scripts with the same chat GPT or claude
+prompt and you've never changed it, you're probably going to get hit. And this is super easy to
+detect. If every single script and story in your YouTube channel starts the same way, has the same
+problem, has the same delivery, the same intent, the same emotion, I mean, you're you're chop
+cheese, you know? Now, you've probably heard of people say, "Oh, YouTube is banning AI voices, or
+your video quality wasn't good enough, which is why you got hit with inauthentic content." But the
+thing is, the machine and the human don't really give a They never even watch the videos, right?
+They don't know what the quality of your video is. They don't know how many transitions you edit.
+The machine doesn't know, and the human reviewer doesn't know. But anyways, again, the machine
+doesn't make the final call, right? There is a human [music] involved in this, which takes me to
+number two. And it's kind of a problem, a little bit sketchy. The human that's [music] reviewing
+these channels or potentially your channel is most likely not a YouTube employee. Back in 2018,
+Google told the UK Parliament that YouTube works with over 4,000 contractors, reviewers managed by
+Asenture, Cognizant, Concentrics, and Whipro. Now, that was about content moderation in general,
+right? Not just about monetization or reviewing channels. And YouTube doesn't really disclose any of
+this, right? They they don't say what the relationship is between YouTube and these companies, but
+the people who work at these companies do share what they do or how the partnership works. So, I
+found this resume of someone who says he was a team lead at concentrics. In his words, he said he
+reviewed videos and Portuguese language content for the YouTube monetization process, which you know
+that could technically mean anything. But I also found this guy at Teleerformance whose job title
+was literally content moderator and in parenthesis YouTube monetization campaign from 2023 to 2025.
+So if you get an email, you're going to see a very famous quote. Our team of policy specialists
+reviewed your channel. And if you think about it, you know, YouTube never really says they are
+YouTube policy specialists. And again, YouTube has never confirmed who reviews channels
+specifically, but in my opinion, it's it's very obvious that it's not an actual YouTube employee.
+It's not going to be someone at YouTube's HQ unless the case gets escalated. Which takes us to
+number three, which is what the reviewers see when they are deciding if they're going to demonetize
+or monetize your channel. Now, remember that this is a mockup, right? This is a reconstruction that
+I created from Google's patent. And again, this patent was made specifically to help human
+reviewers. And as of September 2025, YouTube could have used this because that's when the patent got
+granted. Not saying they do use it, but you know, it's a it's a pretty cool system. It works pretty
+well. Now, at the top, you can see that the reviewer has three buttons. Approve, mark, violative,
+violative, violative. No, sounds like Viagra. Ah, whatever. And end of session. On the left is your
+channel overview, subscribers, videos, how many uploads in the last 30 days, when the channel was
+created, and your channel description. Under that, you're going to see policy info. This tells the
+reviewer whether you're in the YouTube partner program and which policy you're being reviewed for.
+Then it also shows you the account behind this channel, when the channel was created, what country
+it was created in, and the language. This part is crazy. Yes, this is how YouTube sees if you are
+circumventing or if you're running multiple YouTube channels. And it goes based on the email. Keep
+in mind, there are patents out there that kind of track device, IP, all kinds of stuff. But again,
+that's even going deeper down the rabbit hole. And in no way, shape, or form am I trying to show you
+guys how to go around these guidelines. It's quite the opposite. The whole point of this video is to
+teach you guys how to do YouTube correctly and how to follow their policies since they're so shitty
+at explaining it. I mean, I'm trying my best here. Now, in the middle, you're going to see the
+machine assessment. And this is pretty much the summary the robot gave your YouTube channel when it
+flagged it. It gives a suggested label, for example, genetic or repetitive content. It also shows a
+score on how confident it is in its decision. For example, in this mockup, you can see that they
+were hit for genetic or repetitive content. It has a 0.71 confidence score on this, and it tells the
+reviewer that titles follow one pattern in 29 of the last 30 uploads. It also says scripts share
+structure and long stretches of phrasing across videos, same narration, voice, and the same visual
+template throughout. Another channel on this account was suspended for the same policy. Then here at
+the bottom, it says the model was not confident enough to decide alone. And if I'm a reviewer and I
+see this, you're you're cooked, my boy. I'm I'm cooking you. Now, some of the panels on this UI come
+from different Google patents. In specific, a 2026 Google research paper on catching clusters of AI
+channels. And again, none of these patents say that it's used for the monetization review process.
+But they'd be idiots if they weren't using this because it's it's coded. It's meta. It makes
+everything so much easier. I could do this all day. I might apply for a job, bro. This this seems
+easy. But anyways, moving on to number four. What does this mean for your channel? How do you
+prevent this? How do you make sure that you're following YouTube's guidelines saying that this is
+the system that they use? Before I get into that, if you want to try this system yourself, you can
+click the link in my description or in the pin comment, and that's going to take you to my school
+community. I'm the owner of Faceless YouTube HQ, which is one of the biggest YouTube communities on
+the school platform. In there, you're going to find a cloud scale that rebuilds this UI for
+yourself. So, you can clock in as a YouTube reviewer, put your own channel on there, and see what
+the score gives you. And yes, technically you can just give this video link to your cloud and just
+tell it to rebuild it. And the only difference between this one and the one in my school community
+is that the one in the school community has other features from other Google patents that are most
+likely being used. This UI here was only built off of one patent. But that's not all because you
+also get over 150 video tutorials where I teach you my exact blueprint on how I made $2 million off
+of my faceless channels. I also go live every single Sunday where I speak with you directly, answer
+any questions, review your channels, all that good stuff. My community also has five stars on
+school, a 4.7 on Google reviews, I believe, and just in the last 28 days, these four students here
+started from zero and got their channel monetized. If I scroll down a little bit more, we can see
+members like Big Papa that just hit 7,000 subscribers and $11,000 in YouTube ad revenue in just 90
+days. And if I just scroll down, you can pause it if you want to. You can read the posts and the
+wins of members of this community in the last 28 days. But yeah, you know, I I went through some of
+the wins in the community here, but of course, there are a lot of other people that never make it.
+There's a lot of people that join the community and never even start a YouTube channel. And I say
+that because I feel like I hyped it up pretty good there. But, you know, I like being realistic.
+This isn't for everybody. A few years ago, I was a college dropout that worked at a restaurant
+connected to a gas station and washed dishes. It was in a small town called Armarosa, a few hours
+outside of Vegas. And I wanted YouTube to work really, really bad. From my freshman year of high
+school all the way to the first week of college, I was consistently posting and failing on YouTube.
+I mean, I have everything documented, dude. And even though I failed every single day and I never
+saw the needle move, because I was putting in effort and I was consistent, I got my big break. I
+posted a video titled 10 times the Simpsons predicted the future. 28 days later, I made over $9,000
+that month off of that one single video. Now, I'm not saying you're going to have the same results I
+did. My point is, you don't have to join any school community, not even mine, to succeed [music] in
+this. You just have to want it bad enough. Again, a few years ago, I used to live in a trailer in
+the middle of nowhere. My life looks completely different than what it did back then. And that
+wouldn't be possible if I wasn't consistent. [music] And listen, bro, I'm 26 years old. Time went by
+really, really fast. My biggest and only regrets is that I didn't [music] figure this out faster.
+that it took me years of trial and error because dude, time goes by really, really fast. [music]
+Anyways, let's move on to number five. That got a little bit weird. [laughter] I will say that got a
+little bit weird, man. I kind of forgot what I was doing and I was just started getting deep for no
+reason. All right, let's lock in. Number five, the fix. Now, there is a way to pass this channel
+review. I mean, number one, obviously you have to do correctly, but it's better for you to write it
+down and put it on a sticky note. Number one is to change the structure of your videos. Now, a lot
+of people think that the solution to this is to just change the color of their thumbnail or slightly
+change the intro hooks of their scripts, but that's not how this works. That's not enough. Not
+anymore. Remember, this machine doesn't care about quality. It doesn't give a what your videos look
+like. It only cares about structure. If every video has the same beat in the same order, at the same
+length, with the same ending, your channel's essentially a template. And listen, I've been coaching
+Faceless YouTube for a long time, you're not bullshitting anyone. I know for a fact that 95% of you
+just reverse engineer someone's script and just tell Chad GBT or Cloud to make it and you never
+update it. So, every single one of your videos is in a specific formatted sequence. And don't try to
+me, dude. Don't try to me and tell tell me that you put efforts or that you read your script and you
+change No, you don't. If you post every day, I don't buy it. And I know from experience, dude.
+Again, I've been teaching this since before AI came out. Personally, I know I was on the wrong side
+of this. I know I was teaching people how to do this the wrong way. But now I see the long-term
+vision. YouTube's detection system, YouTube's AI, it's going to keep improving. It's not just
+clickand go like it used to be. And these other coaches just want to sell you a course, so they're
+going to try to make it seem as easy as possible or or how it used to be. It's not how this works
+anymore. Anyways, the second thing that you can do is to make your channel page look different.
+Since the reviewer sees your videos side by side, switch it up on your thumbnails. By that, I mean
+formats. One day, use half and half. One day, use an exclusive bar. For the next video, put a little
+box on the top right with red stroke on it. There's only so many formats of thumbnails that you can
+do. Just don't repeat the same one over and over. Same exact thing goes for the titles, the title
+formats. YouTube and this system doesn't care if you use the formats. Just don't spam it. The third
+thing that you can do is fix your channel's description. 99% of people write in their description
+like history documentaries. Just put effort into your channel description, right? Actually put in
+details. What makes you different than everyone else? Put that there. For the fourth thing that you
+can do is to make sure that your best YouTube video, the most viewed one on your channel, isn't
+repeated across all of your videos. [music] And what I mean by that is when you get a viral video,
+you try to remake that, right? It's kind of common sense to try and make a different version of it.
+And though, yeah, you know, do it once or twice, but don't make that viral video a format for your
+channel. But the best thing you can do is save your editing timelines. Keep all of the proof of how
+you made the videos in case this ever happens to you, you can appeal it. But anyways, that's pretty
+much it. I I I kind of I kind of rushed this video out, but in the future, you know, I plan to give
+out more strategies and and things like that as long as everyone's aware of it, you know, because
+this is kind of a trend right now. There's a huge demonetization wave going on for faceless
+channels. The majority of these people try to act like they're innocent. But if we're being real and
+and if you do faceless content yourself, you know how easy it is to The future is branding, ghost
+niches. Sure, you can use AI for scripts, but make sure it's from an original perspective. And like
+I've said millions of times, bro, in other videos, information gain. This is the future. This is the
+next generation. And you're either going to hop on the train, create a brand and something original
+or something that is yours and not just a rewrite or a reverse engineer or you get left behind. But
+yeah, you get the point.

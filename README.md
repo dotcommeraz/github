@@ -16,6 +16,9 @@ Each finding names the YouTube policy it maps to, the evidence, and the fix.
 python -m ytscore score data/chanceabbate-2026-12-01.json -o reports/chanceabbate-2026-12-01.md
 python -m ytscore score snapshot.json --json
 
+# Mock reviewer console: channel overview, machine assessment, uploads side by side
+python -m ytscore console data/chanceabbate-2026-12-01.json -o reports/chanceabbate-console.html
+
 # Build a snapshot yourself (YouTube Data API v3 key, about 5 quota units)
 YOUTUBE_API_KEY=... python -m ytscore fetch @handle -o snapshot.json
 
@@ -28,6 +31,19 @@ Agents with the TubeAlfred connector can build a snapshot without an API key: sa
 `channel_get`, `channel_videos`, `channel_shorts`, and `videos_batch` responses and pass them
 to `ytscore.ingest.from_tubealfred(...)`.
 
+## Machine assessment
+
+`ytscore/review.py` follows the model in Romayroh's video "I Reverse Engineered YouTube's
+Channel Review Process": the review is about the whole channel and its structure, not one video.
+It measures title-format concentration in the last 30 uploads, templated title families, script
+structure across transcripts (length, sentence rhythm, shared phrasing, first-person voice),
+runtime uniformity, reused titles, clones of the most-viewed upload, description depth, and
+upload velocity, then combines them into a suggested label and a 0 to 1 confidence.
+
+The console layout is his mock-up, which he says he rebuilt from a Google patent and labels a
+theory. The weights and the 0.35 / 0.85 routing thresholds here are ours. Thumbnail format
+variety is not computed; the console shows the thumbnails side by side for you to judge.
+
 ## What it can't see
 
 Strikes, Content ID claims, and where subscribers came from only exist in YouTube Studio.
@@ -35,7 +51,8 @@ Add them to the snapshot to have them scored:
 
 ```json
 "studio": {"community_strikes": 0, "copyright_strikes": 0,
-           "content_id_claims": 0, "third_party_growth_service": false}
+           "content_id_claims": 0, "third_party_growth_service": false,
+           "in_ypp": true, "linked_channels": 3, "linked_channel_actioned": false}
 ```
 
 The scores are heuristics about how a channel looks to a reviewer. They are not YouTube's verdict.

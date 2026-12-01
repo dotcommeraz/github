@@ -1,4 +1,5 @@
 """CLI: python -m ytscore score snapshot.json [-o report.md] [--json]
+        python -m ytscore console snapshot.json -o console.html
         python -m ytscore fetch @handle -o snapshot.json     (needs YOUTUBE_API_KEY)
 """
 from __future__ import annotations
@@ -10,6 +11,8 @@ import os
 import sys
 
 from .ingest import from_youtube_api
+from .console import render_console
+from .review import assess
 from .rules import POLICY, evaluate
 
 ICON = {"critical": "CRITICAL", "high": "HIGH", "medium": "MEDIUM", "low": "LOW", "info": "NOTE"}
@@ -35,8 +38,13 @@ def render(snap, result) -> str:
         "Scores are heuristics over public data, not YouTube's verdict. They cannot see strikes, "
         "claims, or subscriber sources in Studio unless you add a `studio` block to the snapshot.",
         "",
-        "## Findings",
     ]
+    m = assess(snap)
+    out += ["## Machine assessment (channel-level structure)", "",
+            f"Suggested label: **{m['label']}**, confidence **{m['confidence']:.2f}**. {m['routing']}", ""]
+    out += [f"- {'n/a' if s['strength'] is None else format(s['strength'], '.2f')}: {s['text']}"
+            for s in m["signals"]]
+    out += [f"- In the channel's favour: {m['counter']['text']}", "", "## Findings"]
     for f in result["findings"]:
         hits = " and ".join({"ypp": "monetization", "strike": "strike/removal"}[a] for a in f.affects)
         out += ["", f"### {ICON[f.severity]}: {f.title}",
@@ -60,6 +68,9 @@ def main(argv=None):
     f.add_argument("channel", help="@handle or UC... channel id")
     f.add_argument("-o", "--out", required=True)
     f.add_argument("--limit", type=int, default=150)
+    c = sub.add_parser("console", help="render the mock reviewer console as HTML")
+    c.add_argument("snapshot")
+    c.add_argument("-o", "--out", required=True)
     a = p.parse_args(argv)
 
     if a.cmd == "fetch":
@@ -74,6 +85,12 @@ def main(argv=None):
 
     with open(a.snapshot) as fh:
         snap = json.load(fh)
+    if a.cmd == "console":
+        with open(a.out, "w") as fh:
+            fh.write(render_console(snap))
+        m = assess(snap)
+        print(f"Machine assessment: {m['label']} at {m['confidence']:.2f}. Console: {a.out}")
+        return
     result = evaluate(snap)
     if a.json:
         text = json.dumps({"scores": result["scores"],

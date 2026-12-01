@@ -1,6 +1,6 @@
 {
  "captured": "2026-12-01",
- "source": "TubeAlfred public data; first page of long-form and Shorts; 11 uploads with full details; 1 transcript. Long-form dates are approximate (relative timestamps) except where details were fetched.",
+ "source": "TubeAlfred public data; first page of long-form and Shorts; 11 uploads with full details; 7 transcripts. Long-form dates are approximate (relative timestamps) except where details were fetched.",
  "channel": {
   "id": "UCL4s6Qo1YNK2FN8CF_CY2aA",
   "title": "Chance Abbate",
@@ -9,6 +9,7 @@
   "views": 1105539,
   "video_count": 289,
   "joined": "2024-12-16",
+  "country": "United States",
   "description": "| CLASS OF 2030 | Welcome to my official channel! I’m Chance — a young athlete chasing dreams on and off the field. 🏈 Follow my journey through football trai...",
   "tags": "Wide Receiver Highlights, Cornerback Drills, Football training, Youth football, route running football, football vlogs, teen athlete life, football practice, youth sports highlights, football YouTuber, Football Games"
  },
@@ -304,7 +305,8 @@
    "published": null,
    "likes": 17,
    "comments": 0,
-   "description": "Find your fire. Feed it with discipline. Let that drive the next rep.\n\nFollow me on\nYouTube https://www.youtube.com/@ChanceAbbate/videos\nTikTok / Instagram / X\n\nMusic from #InAudio: https://inaudio.org/\nMusic from #Uppbeat (license code on file)\n\n#discipline #mindset #purpose #studentathlete #1ChanceAbbate"
+   "description": "Find your fire. Feed it with discipline. Let that drive the next rep.\n\nFollow me on\nYouTube https://www.youtube.com/@ChanceAbbate/videos\nTikTok / Instagram / X\n\nMusic from #InAudio: https://inaudio.org/\nMusic from #Uppbeat (license code on file)\n\n#discipline #mindset #purpose #studentathlete #1ChanceAbbate",
+   "transcript": "Every day when you wake up, remind yourself I have purpose, I have power, I have potential. The world doesn't owe you anything, but you owe yourself everything. Get up with fire in your soul. Don't wait for the perfect moment, create it. Speak greatness into your day. Even if yesterday was hard, today is a new chance to become who you were meant to be. So rise, breathe deep, and walk like the storm you are. You've got this."
   },
   {
    "id": "4p72suXNv4c",
@@ -485,8 +487,9 @@
    "title": "Confidence Comes From Preparation",
    "type": "short",
    "views": 258,
-   "duration_s": null,
-   "published": null
+   "duration_s": 36,
+   "published": null,
+   "transcript": "Speed isn't just physical. It's mental. And mental speed is built through preparation. When a man has put in the reps, studied the film, and trained beyond what's required, he doesn't hesitate. He reacts. He trusts his instincts. He moves with certainty because doubt only lives where preparation is lacking. But when the work is done beforehand, confidence takes its place. That's why most prepared men play the fastest. Not because the game slows down, but because their mind is already ahead of it. Prepare so thoroughly that hesitation never gets a chance."
   },
   {
    "id": "Fp-wucTJ9_8",
@@ -497,7 +500,8 @@
    "published": null,
    "likes": 5,
    "comments": 0,
-   "description": "Anyone can push when they feel strong.\nChampions push when they’re tired.\n\nMusic from #InAudio: https://inaudio.org/\n\nFollow me on\nYouTube https://www.youtube.com/@ChanceAbbate/videos\nTikTok / Instagram / X\n\nMusic from #Uppbeat (license code on file)\n\n#MotivationShorts #Discipline #MentalToughness #AthleteMindset #NoExcuses #StayStrong #DailyDiscipline #FootballMotivation #GrowthMindset #YouTubeShorts"
+   "description": "Anyone can push when they feel strong.\nChampions push when they’re tired.\n\nMusic from #InAudio: https://inaudio.org/\n\nFollow me on\nYouTube https://www.youtube.com/@ChanceAbbate/videos\nTikTok / Instagram / X\n\nMusic from #Uppbeat (license code on file)\n\n#MotivationShorts #Discipline #MentalToughness #AthleteMindset #NoExcuses #StayStrong #DailyDiscipline #FootballMotivation #GrowthMindset #YouTubeShorts",
+   "transcript": "Fatigue is inevitable. Every man gets tired. Every body reaches its limit. But the difference is what happens next. Weakness listens to fatigue. Discipline talks back. When your legs feel heavy, when your lungs burn, when your mind whispers slow down, that's where discipline steps in. Because discipline isn't built when you're fresh. It's revealed when you're exhausted. Anyone can push it 100% but real strength shows up when you're running on empty. So when fatigue rises, you don't match it. You rise above it. Let your discipline outlast your exhaustion."
   },
   {
    "id": "pqxbhzqlKGk",
@@ -512,8 +516,9 @@
    "title": "Purpose Over Approval",
    "type": "short",
    "views": 436,
-   "duration_s": null,
-   "published": null
+   "duration_s": 32,
+   "published": null,
+   "transcript": "A man with purpose does not need approval. When a man knows his purpose, he stops asking for permission to be himself. He doesn't move by applause. He doesn't fold under criticism. Purpose gives direction, and direction silences doubt. While others chase validation, he chases alignment with his mission because approval is temporary, but purpose is permanent. And a man who walks in purpose can stand alone and stand strong. Find your purpose. The noise fades when the path is clear."
   },
   {
    "id": "Mgfi13r3IRI",
@@ -544,8 +549,9 @@
    "title": "Responsibility Over Entitlement",
    "type": "short",
    "views": 150,
-   "duration_s": null,
-   "published": null
+   "duration_s": 40,
+   "published": null,
+   "transcript": "Masculinity is built through responsibility, not entitlement. Manhood isn't handed out. It's earned through what you carry, your commitments, your discipline, your willingness to show up when it's difficult. Entitlement expects rewards without sacrifice. Responsibility accepts pressure and grows from it. Real strength is taking ownership of your actions, your standards, your future, doing what's required even when no one reminds you because masculinity isn't proven by what you claim, but by what you're willing to be accountable for. Take responsibility daily and let your actions define the man you're becoming."
   },
   {
    "id": "FGkVxfoVY-w",
@@ -588,8 +594,9 @@
    "title": "Discipline Shows Who You Are",
    "type": "short",
    "views": 290,
-   "duration_s": null,
-   "published": null
+   "duration_s": 32,
+   "published": null,
+   "transcript": "Discipline is self-respect in action. Self-respect isn't just how you see yourself. It's how you show up for your responsibilities. It's training when you said you would. It's keeping promises you made to yourself. It's choosing growth when comfort is easier. Discipline is proof that you value who you're becoming, that your standards matter even when no one is watching. Because when you respect yourself, your actions reflect it. Move with discipline daily and let your actions show the respect you have for your future."
   },
   {
    "id": "_Dn8ASBDpkY",

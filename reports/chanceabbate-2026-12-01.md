@@ -10,12 +10,26 @@ Captured 2026-12-01 from public data. 53,200 subscribers, 1,105,539 views, 289 u
 
 Scores are heuristics over public data, not YouTube's verdict. They cannot see strikes, claims, or subscriber sources in Studio unless you add a `studio` block to the snapshot.
 
+## Machine assessment (channel-level structure)
+
+Suggested label: **Inauthentic or repetitive content**, confidence **0.44**. The model is not confident enough to decide alone. Sent to a human reviewer.
+
+- 0.67: Across 7 transcripts: scripts run 80 to 95 words (variation 6%), sentence rhythm varies 20%, 2 share exact 4-word phrases with another script, and 6 have no first-person voice. Shared phrasing: 'even when no one'; 'daily and let your'; 'and let your actions'.
+- 0.90: 21 of 78 sampled uploads (27%) belong to one family of generic motivational titles.
+- 0.51: 6 uploads reuse another upload's title word for word.
+- 0.02: Length varies 35% across 6 Shorts with known durations (median 41s). Under 15% reads as one fixed runtime.
+- 0.00: Titles follow one format in 7 of the last 30 long-form uploads (vs||/mid/num).
+- 0.00: Most-viewed upload is 'My Elite 11 Camp Experience | Training With Top Football Athletes' (27,000 views). 0 other upload(s) reuse most of its title.
+- n/a: Channel description not assessed: only a truncated copy is in the snapshot.
+- 0.00: 7 dated uploads in the last 30 days (Shorts in this snapshot may be undated).
+- In the channel's favour: 29 of 78 sampled uploads name a specific game, date, opponent, or the channel's own person, which is what original footage looks like.
+
 ## Findings
 
 ### HIGH: Templated motivational uploads
 *Policy: YouTube channel monetization policies: inauthentic content (mass-produced / repetitive). Counts against: monetization (-18).*
 
-21 of 78 sampled uploads (27%) are short generic motivational lines with nothing in the title tying them to this channel. A family of look-alike uploads on one template is the pattern YouTube's inauthentic-content policy describes ('content that looks like it's made with a template with little to no variation across videos'). 1 of 1 with transcripts are third-person narration with no first-person voice, which reads as stock scripted voiceover.
+21 of 78 sampled uploads (27%) are short generic motivational lines with nothing in the title tying them to this channel. A family of look-alike uploads on one template is the pattern YouTube's inauthentic-content policy describes ('content that looks like it's made with a template with little to no variation across videos'). 6 of 7 with transcripts are third-person narration with no first-person voice, which reads as stock scripted voiceover.
 
 **Fix:** Make each one visibly yours: the channel's own person on camera or speaking, a specific moment/game/lesson named in the title, and varied structure. Unlist or delete the weakest look-alikes before any YPP review. If the voice is synthetic, say so.
 
