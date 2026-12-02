@@ -31,6 +31,18 @@ Agents with the TubeAlfred connector can build a snapshot without an API key: sa
 `channel_get`, `channel_videos`, `channel_shorts`, and `videos_batch` responses and pass them
 to `ytscore.ingest.from_tubealfred(...)`.
 
+## Website
+
+```bash
+YOUTUBE_API_KEY=... python -m ytscore.web        # http://localhost:8000
+docker build -t channel-review . && docker run -p 8000:8000 -e YOUTUBE_API_KEY=... channel-review
+```
+
+Paste a channel link (`youtube.com/@handle` or `/channel/UC...`) and get the reviewer console.
+Set `APP_PASSWORD` to require a password, and `CACHE_HOURS` (default 12) to control how long a
+channel's data is reused. A review costs about 4 YouTube API quota units of the free 10,000 a day.
+The website has no transcripts, so the script-structure signal shows n/a there.
+
 ## Machine assessment
 
 `ytscore/review.py` follows the model in Romayroh's video "I Reverse Engineered YouTube's
@@ -60,5 +72,6 @@ The scores are heuristics about how a channel looks to a reviewer. They are not 
 ## Status
 
 - Rules and the TubeAlfred ingest are covered by tests and were run on a real channel.
-- `fetch` (YouTube Data API) has not been run against the live API yet.
+- `fetch` and the website's YouTube Data API calls have not been run against the live API yet;
+  the website was tested end to end with stubbed YouTube data.
 - Transcript-based checks only fire for uploads whose transcript is in the snapshot.

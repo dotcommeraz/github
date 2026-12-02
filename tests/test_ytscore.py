@@ -87,5 +87,49 @@ class Review(unittest.TestCase):
         self.assertNotIn("<script>alert", render_console({**clean(), "channel": {**clean()["channel"], "title": "<script>alert(1)</script>"}}))
 
 
+class Web(unittest.TestCase):
+    def call(self, path, query="", env=None, fetch=None):
+        import os
+        from unittest import mock
+        from ytscore import web
+        web._CACHE.clear()
+        snap = json.loads((ROOT / "data/chanceabbate-2026-12-01.json").read_text())
+        app = web.make_app(fetch or (lambda *a, **k: snap))
+        out = {}
+        with mock.patch.dict(os.environ, {"YOUTUBE_API_KEY": "k", **(env or {})}):
+            body = b"".join(app({"PATH_INFO": path, "QUERY_STRING": query, **(out.pop("h", {}))},
+                                lambda st, hd: out.update(status=st)))
+        return out["status"], body.decode()
+
+    def test_parse_channel(self):
+        from ytscore.web import parse_channel as pc
+        uc = "UCL4s6Qo1YNK2FN8CF_CY2aA"
+        self.assertEqual(pc("https://www.youtube.com/@ChanceAbbate/videos"), "@ChanceAbbate")
+        self.assertEqual(pc("youtube.com/@ChanceAbbate"), "@ChanceAbbate")
+        self.assertEqual(pc(f"https://m.youtube.com/channel/{uc}?si=x"), uc)
+        self.assertEqual(pc(uc), uc)
+        self.assertIsNone(pc("https://evil.example/@ChanceAbbate"))
+        self.assertIsNone(pc("https://www.youtube.com/watch?v=abc"))
+
+    def test_review_renders_console(self):
+        st, body = self.call("/review", "channel=https%3A%2F%2Fwww.youtube.com%2F%40ChanceAbbate")
+        self.assertTrue(st.startswith("200"))
+        self.assertIn("Machine assessment", body)
+        self.assertIn("Review another channel", body)
+
+    def test_bad_link_and_missing_channel(self):
+        st, body = self.call("/review", "channel=%3Cscript%3Ealert(1)%3C%2Fscript%3E")
+        self.assertTrue(st.startswith("400"))
+        self.assertNotIn("<script>alert", body)
+        st, _ = self.call("/review", "channel=%40nobodyhere", fetch=lambda *a, **k: {}["items"])
+        self.assertTrue(st.startswith("404"))
+
+    def test_password_gate(self):
+        st, _ = self.call("/", env={"APP_PASSWORD": "pw"})
+        self.assertTrue(st.startswith("401"))
+        st, _ = self.call("/healthz", env={"APP_PASSWORD": "pw"})
+        self.assertTrue(st.startswith("200"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -76,7 +76,7 @@ def _grid(vids, flagged, shorts=False):
     return f'<div class="grid{" shorts" if shorts else ""}">{"".join(cards)}</div>'
 
 
-def render_console(snap: dict) -> str:
+def render_console(snap: dict, nav: str = "") -> str:
     ch, a, r = snap["channel"], assess(snap), evaluate(snap)
     studio = snap.get("studio") or {}
     from .rules import _is_aphorism, _words
@@ -100,7 +100,7 @@ def render_console(snap: dict) -> str:
     sc = r["scores"]
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Reviewer console: {e(ch.get('title', ''))}</title>
-<style>{CSS}</style></head><body>
+<style>{CSS}</style></head><body>{nav}
 <header><h1>Channel review: {e(ch.get('title', ''))} <small>{e(ch.get('handle', ''))} · mock-up, not YouTube's tool</small></h1>
 <button class="approve" data-v="approve">Approve</button>
 <button class="violate" data-v="violate">Mark violative</button>
