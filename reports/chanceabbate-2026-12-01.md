@@ -14,7 +14,7 @@ Scores are heuristics over public data, not YouTube's verdict. They cannot see s
 
 Suggested label: **Inauthentic or repetitive content**, confidence **0.44**. The model is not confident enough to decide alone. Sent to a human reviewer.
 
-- 0.67: Across 7 transcripts: scripts run 80 to 95 words (variation 6%), sentence rhythm varies 20%, 2 share exact 4-word phrases with another script, and 6 have no first-person voice. Shared phrasing: 'daily and let your'; 'and let your actions'; 'even when no one'.
+- 0.67: Across 7 transcripts: scripts run 80 to 95 words (variation 6%), sentence rhythm varies 20%, 2 share exact 4-word phrases with another script, and 6 have no first-person voice. Shared phrasing: 'and let your actions'; 'daily and let your'; 'even when no one'.
 - 0.90: 21 of 78 sampled uploads (27%) belong to one family of generic motivational titles.
 - 0.51: 6 uploads reuse another upload's title word for word.
 - 0.02: Length varies 35% across 6 Shorts with known durations (median 41s). Under 15% reads as one fixed runtime.
