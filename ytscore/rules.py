@@ -26,6 +26,7 @@ POLICY = {
     "minors": "YouTube child safety policy and rules for content featuring minors",
     "ai": "YouTube altered or synthetic content disclosure",
     "copyright": "YouTube copyright rules (Content ID claims, takedowns, strikes)",
+    "kids": "YouTube 'made for kids' audience setting (COPPA)",
     "studio": "Self-reported YouTube Studio state",
 }
 
@@ -65,6 +66,11 @@ MUSIC_LICENSE_MARKERS = [r"license code", r"uppbeat", r"inaudio", r"epidemic sou
 AI_MARKERS = [r"ai[- ]generated", r"created (with|using) ai", r"made with ai", r"\bsuno\b", r"\bsora\b",
               r"\bveo\b", r"midjourney", r"elevenlabs", r"ai voice"]
 THIRD_PARTY_EVENT = [r"\bvs\.?\b", r"\btournament\b", r"\bchampionship\b", r"\bfull game\b", r"\bplayoff"]
+THIRD_PARTY_FOOTAGE = [r"official footage", r"manufacturer('s)? (footage|demonstration)", r"trailer excerpts?",
+                       r"demonstration footage", r"credited .{0,30}footage", r"additional demonstration"]
+KID_DIRECTED = [r"\bkids?\b", r"\btoddler", r"\btoy (review|unboxing)", r"family[- ]friendly", r"\bfor children\b"]
+AI_PERSON = [r"ai[- ]generated (visuals|voice|imagery)", r"presentation is ai[- ]generated", r"ai[- ]created",
+             r"host performance .{0,40}ai", r"digitally created (through|using) ai"]
 CLICKBAIT = [r"you won'?t believe", r"gone wrong", r"\(not clickbait\)", r"shocking", r"must see"]
 
 
@@ -263,8 +269,11 @@ def rule_minors(snap):
     ages = [int(a) for a in re.findall(r"\b(\d{1,2})U\b", text) if int(a) < 18]
     if ages:
         signals.append(f"age-group label {min(ages)}U")
-    if re.search(r"\b(youth|freshman|middle school|kids?)\b", text, re.I):
-        signals.append("youth / freshman wording")
+    yo = re.search(r"\b(\d{1,2}|four|five|six|seven)[ -]?(yr|year)s?[ -]old", text, re.I)
+    if yo:
+        signals.append(f"'{yo.group(0)}' in channel text")
+    if re.search(r"\b(youth|freshman|middle school|kids?|toddler)\b", text, re.I):
+        signals.append("child / youth wording")
     if ch.get("features_minor"):
         signals.append("declared in snapshot")
     if not signals:
@@ -285,6 +294,75 @@ def rule_minors(snap):
         "titles and descriptions. Honor any takedown request from another parent immediately. "
         "No solo live streams.",
         affects=("strike",), confidence=0.6, evidence=signals)]
+
+
+def rule_kids_audience(snap):
+    ch = snap["channel"]
+    text = " ".join([ch.get("description", ""), ch.get("tags", "")]
+                    + [v["title"] + " " + (v.get("description") or "") for v in snap["videos"]])
+    hits = sorted({m.group(0).lower() for p in KID_DIRECTED for m in re.finditer(p, text, re.I)})
+    if len(hits) < 3:
+        return []
+    commented = [v for v in snap["videos"] if (v.get("comments") or 0) > 0]
+    mfk = (snap.get("studio") or {}).get("made_for_kids")
+    if mfk is True:
+        return []
+    detail = ("The channel's own tags and descriptions aim it at children (" + ", ".join(hits[:6]) + "). "
+              "Child-directed videos must be set as 'made for kids', which turns off comments, "
+              "personalized ads, and notifications. ")
+    if commented:
+        detail += (f"{len(commented)} sampled upload(s) have public comments, which a made-for-kids "
+                   "video cannot have, so at least some are set as not made for kids. ")
+    detail += ("YouTube can override the setting, and a wrong setting on child-directed content is "
+               "the exact issue behind the FTC's COPPA actions against channel owners.")
+    return [Finding(
+        "kids_audience_setting", "kids", "high" if commented else "medium",
+        "Child-directed content, audience setting in question", detail,
+        "Decide per video: content made for children (toys, kid characters, kid-addressed narration) "
+        "is 'made for kids'; content addressed to parents can be general audience. Set it explicitly "
+        "on every upload and record it in the snapshot's studio block as made_for_kids.",
+        affects=("strike", "ypp"), confidence=0.6 if commented else 0.4,
+        evidence=_ids(commented) or hits[:6])]
+
+
+def rule_ai_likeness_of_minor(snap):
+    if not rule_minors(snap):
+        return []
+    hits = [v for v in snap["videos"] if _has(AI_PERSON, v.get("description") or "")]
+    if not hits:
+        return []
+    return [Finding(
+        "ai_likeness_minor", "ai", "medium", "AI-generated likeness or voice of a real child",
+        f"{len(hits)} sampled description(s) say a real child's on-screen presence or voice is "
+        "AI-generated. Realistic synthetic footage of a real person needs YouTube's 'altered content' "
+        "label set in Studio, not only a line in the description, and synthetic content involving a "
+        "minor is reviewed more strictly.",
+        "Turn on the altered-content setting for every upload with an AI version of the child, keep "
+        "the description disclosure, and keep the AI scenes clearly fictional and safe.",
+        affects=("strike", "ypp"), confidence=0.6, evidence=_ids(hits))]
+
+
+def rule_third_party_footage(snap):
+    with_desc = [v for v in snap["videos"] if v.get("description")]
+    hits = [v for v in with_desc if _has(THIRD_PARTY_FOOTAGE, v["description"])]
+    if not hits:
+        return []
+    share = len(hits) / len(with_desc)
+    untested = [v for v in hits if re.search(r"not (personally )?(own|test)|not a claim", v["description"], re.I)]
+    detail = (f"{len(hits)} of {len(with_desc)} sampled descriptions credit footage from studios, "
+              "manufacturers, or other people's product videos. Crediting does not grant permission. "
+              "YouTube's reused-content policy allows it only when your commentary clearly transforms it, "
+              "and each rights holder can still claim or remove the upload.")
+    if untested:
+        detail += (f" {len(untested)} also say the product was not tested first-hand, so the "
+                   "upload's value rests entirely on the narration over someone else's footage.")
+    return [Finding(
+        "third_party_footage", "reused", "high" if share >= 0.4 else "medium",
+        "Uploads built on third-party footage", detail,
+        "Shoot your own product footage wherever you can. Where you use trailers or manufacturer "
+        "clips, keep them short, keep commentary over them the whole time, and get written permission "
+        "for any individual's video (for example an Amazon reviewer's).",
+        affects=("ypp", "strike"), confidence=0.7, evidence=_ids(hits))]
 
 
 def rule_third_party_events(snap):
@@ -368,7 +446,8 @@ def rule_studio(snap):
 
 
 RULES = [rule_studio, rule_audience_mismatch, rule_templated_uploads, rule_duplicate_titles,
-         rule_reuse_markers, rule_metadata, rule_minors, rule_third_party_events,
+         rule_reuse_markers, rule_third_party_footage, rule_kids_audience,
+         rule_ai_likeness_of_minor, rule_metadata, rule_minors, rule_third_party_events,
          rule_music_licensing, rule_ai_disclosure]
 
 
@@ -385,6 +464,10 @@ def evaluate(snap: dict) -> dict:
         return max(0.0, 100.0 - sum(f.points for f in findings if outcome in f.affects))
 
     ypp, strike = score("ypp"), score("strike")
+    if len(snap["videos"]) < 5:
+        thin = {"score": None, "tier": "Not enough uploads to score"}
+        return {"findings": findings,
+                "scores": {"monetization_review": thin, "strike_or_removal": thin, "overall": thin}}
     return {
         "findings": findings,
         "scores": {

@@ -185,8 +185,8 @@ def counter_evidence(snap):
     specific = [v for v in snap["videos"]
                 if re.search(r"\d|\bvs\.?\b", v["title"], re.I) or own & set(_words(v["title"]))]
     return {"specific_uploads": len(specific), "total": len(snap["videos"]),
-            "text": f"{len(specific)} of {len(snap['videos'])} sampled uploads name a specific game, "
-                    "date, opponent, or the channel's own person, which is what original footage looks like."}
+            "text": f"{len(specific)} of {len(snap['videos'])} sampled uploads name a specific event, "
+                    "date, product, or the channel's own person, which is what original content looks like."}
 
 
 def assess(snap: dict) -> dict:
@@ -196,6 +196,10 @@ def assess(snap: dict) -> dict:
         if s["strength"]:
             miss *= 1 - s["weight"] * s["strength"]
     conf = round(1 - miss, 2)
+    if len(snap["videos"]) < 5:
+        return {"label": "Not enough uploads to assess", "confidence": 0.0,
+                "routing": "Fewer than 5 public uploads. A channel-level pattern cannot be measured yet.",
+                "signals": signals, "counter": counter_evidence(snap)}
     if conf < ROUTE_LOW:
         routing = "Below the flag threshold. Unlikely to be queued for review on these signals."
     elif conf < ROUTE_HIGH:

@@ -31,9 +31,9 @@ def render(snap, result) -> str:
         "",
         "| | Score (100 = clean) | Verdict |",
         "|---|---|---|",
-        f"| **Overall** | **{sc['overall']['score']}** | **{sc['overall']['tier']}** |",
-        f"| Monetization (YPP) review | {sc['monetization_review']['score']} | {sc['monetization_review']['tier']} |",
-        f"| Strike / removal | {sc['strike_or_removal']['score']} | {sc['strike_or_removal']['tier']} |",
+        f"| **Overall** | **{sc['overall']['score'] if sc['overall']['score'] is not None else 'n/a'}** | **{sc['overall']['tier']}** |",
+        f"| Monetization (YPP) review | {sc['monetization_review']['score'] if sc['monetization_review']['score'] is not None else 'n/a'} | {sc['monetization_review']['tier']} |",
+        f"| Strike / removal | {sc['strike_or_removal']['score'] if sc['strike_or_removal']['score'] is not None else 'n/a'} | {sc['strike_or_removal']['tier']} |",
         "",
         "Scores are heuristics over public data, not YouTube's verdict. They cannot see strikes, "
         "claims, or subscriber sources in Studio unless you add a `studio` block to the snapshot.",
@@ -101,7 +101,7 @@ def main(argv=None):
     if a.out:
         with open(a.out, "w") as fh:
             fh.write(text)
-        print(f"Overall {result['scores']['overall']['score']}/100 "
+        print(f"Overall {result['scores']['overall']['score']} of 100 "
               f"({result['scores']['overall']['tier']}). Report: {a.out}")
     else:
         print(text)

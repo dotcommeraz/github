@@ -119,9 +119,9 @@ def render_console(snap: dict) -> str:
 {row('Linked channel actioned', 'yes' if studio.get('linked_channel_actioned') else 'no / not provided')}</dl>
 <p class="note">Only YouTube can see account links. Fill these in the snapshot's studio block.</p></section>
 <section><h2>Policy-risk scores</h2><div class="scores">
-<div>Overall<b>{sc['overall']['score']}</b>{e(sc['overall']['tier'])}</div>
-<div>Monetization<b>{sc['monetization_review']['score']}</b>{e(sc['monetization_review']['tier'])}</div>
-<div>Strike<b>{sc['strike_or_removal']['score']}</b>{e(sc['strike_or_removal']['tier'])}</div></div></section>
+<div>Overall<b>{sc['overall']['score'] if sc['overall']['score'] is not None else 'n/a'}</b>{e(sc['overall']['tier'])}</div>
+<div>Monetization<b>{sc['monetization_review']['score'] if sc['monetization_review']['score'] is not None else 'n/a'}</b>{e(sc['monetization_review']['tier'])}</div>
+<div>Strike<b>{sc['strike_or_removal']['score'] if sc['strike_or_removal']['score'] is not None else 'n/a'}</b>{e(sc['strike_or_removal']['tier'])}</div></div></section>
 </div><div>
 <section><h2>Machine assessment</h2>
 <div class="label">Suggested label: {e(a['label'])}</div>

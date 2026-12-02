@@ -14,7 +14,7 @@ Scores are heuristics over public data, not YouTube's verdict. They cannot see s
 
 Suggested label: **Inauthentic or repetitive content**, confidence **0.44**. The model is not confident enough to decide alone. Sent to a human reviewer.
 
-- 0.67: Across 7 transcripts: scripts run 80 to 95 words (variation 6%), sentence rhythm varies 20%, 2 share exact 4-word phrases with another script, and 6 have no first-person voice. Shared phrasing: 'even when no one'; 'daily and let your'; 'and let your actions'.
+- 0.67: Across 7 transcripts: scripts run 80 to 95 words (variation 6%), sentence rhythm varies 20%, 2 share exact 4-word phrases with another script, and 6 have no first-person voice. Shared phrasing: 'daily and let your'; 'and let your actions'; 'even when no one'.
 - 0.90: 21 of 78 sampled uploads (27%) belong to one family of generic motivational titles.
 - 0.51: 6 uploads reuse another upload's title word for word.
 - 0.02: Length varies 35% across 6 Shorts with known durations (median 41s). Under 15% reads as one fixed runtime.
@@ -22,7 +22,7 @@ Suggested label: **Inauthentic or repetitive content**, confidence **0.44**. The
 - 0.00: Most-viewed upload is 'My Elite 11 Camp Experience | Training With Top Football Athletes' (27,000 views). 0 other upload(s) reuse most of its title.
 - n/a: Channel description not assessed: only a truncated copy is in the snapshot.
 - 0.00: 7 dated uploads in the last 30 days (Shorts in this snapshot may be undated).
-- In the channel's favour: 29 of 78 sampled uploads name a specific game, date, opponent, or the channel's own person, which is what original footage looks like.
+- In the channel's favour: 29 of 78 sampled uploads name a specific event, date, product, or the channel's own person, which is what original content looks like.
 
 ## Findings
 
@@ -76,14 +76,14 @@ Evidence:
 ### MEDIUM: Channel features a minor
 *Policy: YouTube child safety policy and rules for content featuring minors. Counts against: strike/removal (-6).*
 
-The channel is built around a minor ('Class of 2030' (about 14 years old); age-group label 14U; youth / freshman wording). That is allowed, but it puts the channel under stricter rules: comments are often switched off automatically, live streaming needs an adult visibly present for under-16s, and other families' children appear in game footage and can file privacy removals. 11 sampled uploads show almost no comments, consistent with comments being restricted already.
+The channel is built around a minor ('Class of 2030' (about 14 years old); age-group label 14U; child / youth wording). That is allowed, but it puts the channel under stricter rules: comments are often switched off automatically, live streaming needs an adult visibly present for under-16s, and other families' children appear in game footage and can file privacy removals. 11 sampled uploads show almost no comments, consistent with comments being restricted already.
 
 **Fix:** Keep the account owned and managed by an adult and say so in the About section. Keep home address, class schedule, and jersey-plus-school combos for other kids out of titles and descriptions. Honor any takedown request from another parent immediately. No solo live streams.
 
 Evidence:
 - 'Class of 2030' (about 14 years old)
 - age-group label 14U
-- youth / freshman wording
+- child / youth wording
 
 ### LOW: Identical titles on different uploads
 *Policy: YouTube channel monetization policies: inauthentic content (mass-produced / repetitive). Counts against: monetization (-4).*
